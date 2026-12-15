@@ -186,6 +186,40 @@ func TestParser(t *testing.T) {
 		require.ElementsMatch(t, []string{"a", "b", "c"}, keys)
 	})
 
+	t.Run("Should default activity sort to oldest first", func(t *testing.T) {
+		cwd := Testwd(t)
+		parsed, err := ParseConfig(Location{
+			ConfigFlag:       path.Join(cwd, "testdata/ansi-color-config.yml"),
+			SkipGlobalConfig: true,
+		})
+
+		testutils.AssertNoError(t, err)
+		require.Equal(t, "asc", parsed.Defaults.ActivitySort)
+		require.False(t, parsed.Defaults.ActivityNewestFirst())
+	})
+
+	t.Run("Should accept activitySort desc for newest first activity", func(t *testing.T) {
+		cwd := Testwd(t)
+		parsed, err := ParseConfig(Location{
+			ConfigFlag:       path.Join(cwd, "testdata/activity-sort-desc-config.yml"),
+			SkipGlobalConfig: true,
+		})
+
+		testutils.AssertNoError(t, err)
+		require.Equal(t, "desc", parsed.Defaults.ActivitySort)
+		require.True(t, parsed.Defaults.ActivityNewestFirst())
+	})
+
+	t.Run("Should reject an unknown activitySort value", func(t *testing.T) {
+		cwd := Testwd(t)
+		_, err := ParseConfig(Location{
+			ConfigFlag:       path.Join(cwd, "testdata/activity-sort-invalid-config.yml"),
+			SkipGlobalConfig: true,
+		})
+
+		require.Error(t, err)
+	})
+
 	t.Run("Should accept ANSI color indices in theme", func(t *testing.T) {
 		cwd := Testwd(t)
 		parsed, err := ParseConfig(Location{

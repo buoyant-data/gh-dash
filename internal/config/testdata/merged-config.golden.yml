@@ -30,6 +30,7 @@ repo:
   branchesRefetchIntervalSeconds: 30
   prsRefetchIntervalSeconds: 60
 defaults:
+  activitySort: asc
   prApproveComment: LGTM
   preview:
     open: true

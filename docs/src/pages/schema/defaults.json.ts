@@ -85,6 +85,14 @@ export function GET() {
           minimum: 1,
           default: 30,
         },
+        activitySort: {
+          title: "Activity sort",
+          description:
+            "Specifies whether PR and issue activity lists oldest first (asc) or newest first (desc).",
+          type: "string",
+          enum: ["asc", "desc"],
+          default: "asc",
+        },
         view: {
           title: "Default View",
           description:
