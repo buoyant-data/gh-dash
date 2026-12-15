@@ -197,6 +197,13 @@ type Defaults struct {
 	Layout                 LayoutConfig  `yaml:"layout,omitempty"`
 	RefetchIntervalMinutes int           `yaml:"refetchIntervalMinutes,omitempty"`
 	DateFormat             string        `yaml:"dateFormat,omitempty"`
+	ActivitySort           string        `yaml:"activitySort,omitempty" validate:"omitempty,oneof=asc desc"`
+}
+
+// ActivityNewestFirst reports whether PR and issue activity should be listed
+// most recent first. Any value other than "desc" keeps the oldest-first order.
+func (d Defaults) ActivityNewestFirst() bool {
+	return d.ActivitySort == "desc"
 }
 
 type RepoConfig struct {
@@ -360,6 +367,7 @@ func (parser ConfigParser) getDefaultConfig() Config {
 			PrApproveComment:       "LGTM",
 			IssuesLimit:            20,
 			NotificationsLimit:     20,
+			ActivitySort:           "asc",
 			View:                   PRsView,
 			RefetchIntervalMinutes: 30,
 			Layout: LayoutConfig{

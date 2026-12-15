@@ -19,6 +19,16 @@ type RenderedActivity struct {
 	RenderedString string
 }
 
+// sortActivities orders activity oldest first, or newest first when newestFirst is set.
+func sortActivities(items []RenderedActivity, newestFirst bool) {
+	sort.Slice(items, func(i, j int) bool {
+		if newestFirst {
+			return items[i].UpdatedAt.After(items[j].UpdatedAt)
+		}
+		return items[i].UpdatedAt.Before(items[j].UpdatedAt)
+	})
+}
+
 func (m *Model) renderActivity() string {
 	width := m.getIndentedContentWidth()
 	markdownRenderer := markdown.GetMarkdownRenderer(width, m.ctx)
@@ -75,9 +85,7 @@ func (m *Model) renderActivity() string {
 		})
 	}
 
-	sort.Slice(activities, func(i, j int) bool {
-		return activities[i].UpdatedAt.Before(activities[j].UpdatedAt)
-	})
+	sortActivities(activities, m.ctx.Config.Defaults.ActivityNewestFirst())
 
 	body := ""
 	if len(activities) == 0 {

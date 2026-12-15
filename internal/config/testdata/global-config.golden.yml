@@ -40,6 +40,7 @@ repo:
   branchesRefetchIntervalSeconds: 30
   prsRefetchIntervalSeconds: 60
 defaults:
+  activitySort: asc
   preview:
     open: true
     width: 60

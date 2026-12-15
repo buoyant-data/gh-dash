@@ -226,6 +226,20 @@ You may need to adjust the layout column width depending on your format.
 
 [go time format]: https://pkg.go.dev/time#pkg-constants
 
+### Activity sort (`activitySort`)
+
+| Type   | Options     | Default |
+| :----- | :---------: | :-----: |
+| String | "asc", "desc" | "asc" |
+
+This setting controls the order of the Activity tab in the PR and issue preview.
+"asc" lists comments and reviews oldest first. "desc" lists the most recent first.
+
+```yaml
+defaults:
+  activitySort: desc
+```
+
 ### Default View (`view`)
 
 | Type   |              Options              | Default |
